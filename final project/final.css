@@ -1,0 +1,23 @@
+h1 {
+    background-color: azure;
+    text-align: center;
+}
+
+.game {
+    text-align: center;
+}
+
+@keyframes slidein {
+    0% {
+        margin-left: -20%;
+    }
+
+    100% {
+        margin-left: 100%;
+    }
+}
+
+.conanimg {
+    animation: 3s ease-in 1s infinite reverse both running slidein;
+    border: 1px solid red;
+}
