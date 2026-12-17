@@ -3,14 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clues</title>
-    <link rel="stylesheet" href="final.css"/>
+    <title>Clues - Game</title>
+
+    <link rel="stylesheet" href="final.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <script src="translate.js" defer></script>
+    <script src="sketch.js" defer></script>
 </head>
 <body>
-    <h1>Clues</h1>
-    <script src="sketch.js"></script>
-    <a href = "index.html">Home page</a>
-    <a href = "sketch.js">game page</a>
-    <img class="conanimg" src="conan.png" alt="a boy shooting things by using his watch.">
+    <h1 data-i18n="title">Clues</h1>
+
+    <div class="link">
+        <a class="homepage" href="homepage.html" data-i18n="navHome">Home</a>
+        <button id="lang-btn" class="homepage" data-i18n="langBtn">中文</button>
+    </div>
+
+    <div id="game-container">
+        <!-- Intro -->
+        <div class="story-step" id="intro-box">
+            <p data-i18n="intro1">You are Conan Edogawa, a high school detective turned into a child by villains. You pretend to be an ordinary kid and follow detective Kogoro Mouri.</p>
+            <p data-i18n="intro2">Invited to a banquet at the "Twilight Villa," the suspension bridge is blown up, trapping everyone inside.</p>
+            <p data-i18n="intro3">A voice echoes: "Unravel the castle's secret, or no one leaves alive!"</p>
+            <p data-i18n="intro4">Secretly collect clues through four mini-games to find the true culprit!</p>
+            <p>
+                <strong data-i18n="charactersTitle">Characters:</strong><br>
+                <span data-i18n="char1">- Kogoro Mouri: Your guardian, unusually calm tonight.</span><br>
+                <span data-i18n="char2">- Ran Mouri: Your strong childhood friend.</span><br>
+                <span data-i18n="char3">- Chima Kazuyo: A knowledgeable detective with a pocket watch.</span><br>
+                <span data-i18n="char4">- Oogami Kisuke: A picky gourmet detective.</span><br>
+                <span data-i18n="char5">- Other detectives: Potential helpers.</span>
+            </p>
+        </div>
+
+        <!-- Act 1 -->
+        <div class="story-step" id="story-1" style="display: none;">
+            <p data-i18n="story1Text">Gourmet Daikami takes a sip of wine and collapses, poisoned! Crawling under the table, you find scattered scraps and tableware. Piece together the clues!</p>
+            <p style="color: #d97706; margin-top: 15px;">
+                <strong data-i18n="act1Title">Act 1:</strong><br>
+                <span data-i18n="clue1">- Clue 1: Poison was smeared on the rim of the left-handed wine glass. Ooshima is left-handed, indicating an accomplice!</span><br>
+                <span data-i18n="clue2">- Clue 2: The invitation reads "Someone is impersonating someone else." Tonight's "Uncle Mori" is in disguise!</span>
+            </p>
+        </div>
+
+        <!-- Act 2 -->
+        <div class="story-step" id="story-2" style="display: none;">
+            <p data-i18n="story2Text">As everyone rushes to escape by car, it suddenly explodes! Finding a secret underground passage beneath it, slip into the tunnel to collect her dropped items.</p>
+            <p style="color: #d97706; margin-top: 15px;">
+                <strong data-i18n="act2Title">Act 2:</strong><br>
+                <span data-i18n="clue3">- Clue 3: You found Chizuru's pocket watch! The bombing was a ruse; she is hiding in a wall cavity.</span>
+            </p>
+        </div>
+
+        <!-- Act 3 -->
+        <div class="story-step" id="story-3" style="display: none;">
+            <p data-i18n="story3Text">Teammates are attacked in the hallway. Sneak through the castle corridors to pass notes so everyone can "play dead" and trick the culprit!</p>
+            <p style="color: #d97706; margin-top: 15px;">
+                <strong data-i18n="act3Title">Act 3:</strong><br>
+                <span data-i18n="clue4">- Clue 4: The team coordinated their act! Chizuru emerged triumphantly, only to be caught red-handed and confess her plot for revenge.</span>
+            </p>
+        </div>
+
+        <!-- Act 4 & Ending Combined with Cut-in Animation -->
+        <div class="story-step" id="story-4" style="display: none;">
+            <p data-i18n="story4Text">Scraping the wall reveals solid gold! But the self-destruct mechanism triggers a massive fire. Put out the flames at the stairway and lead everyone to the roof!</p>
+
+            <div class="reveal-wrapper">
+                <div class="reveal-banner">
+                    <p class="conan-text" data-i18n="conanText">Truth Revealed!</p>
+                    <img src="conan.png" alt="Conan" class="conan-img">
+                </div>
+            </div>
+
+            <p style="margin-top: 15px; line-height: 1.6; text-align: center;">
+                <strong data-i18n="act4Title">Act 4 Ending:</strong><br>
+                <span data-i18n="ending1">On the rooftop, "Kogoro Mouri" rips off his mask—he is the Phantom Thief Kid!</span><br><br>
+                <span data-i18n="ending2">Using a hang glider and helicopter, Kid rescues everyone. Congratulations, Detective, you survived!</span>
+            </p>
+        </div>
+
+        <!-- Canvas Container -->
+        <div id="canvas-container" style="display: none;"></div>
+
+        <button id="next-btn" data-i18n="nextBtn">Enter Game</button>
+    </div>
+
+    <p class="copyright-notice" data-i18n="copyright">
+        Disclaimer: All character images on this website belong to the Detective Conan animation company (TMS Entertainment / Gosho Aoyama). This site is for educational and non-commercial use only.
+    </p>
 </body>
 </html>
