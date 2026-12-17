@@ -1,4 +1,4 @@
-let racerXs = [0, 5, 8];
+let racerXs = [0, 4, 8];
 let moves = [7, 4, 2];
 
 for (let round = 1; round <= 3; round++) {
